@@ -33,7 +33,7 @@ def build_in10y_yield():
     """Build daily historical 10-Year Indian Government Benchmark Bond Yield from 2000 to present."""
     print("Fetching India 10-Year Benchmark Government Bond Yield (IN10Y)...")
     page_url = "https://www.investing.com/rates-bonds/india-10-year-bond-yield-historical-data"
-    r = requests.get(page_url, impersonate="chrome")
+    r = requests.get(page_url, impersonate="chrome", timeout=30)
     m = re.search(r'<script id="__NEXT_DATA__".*?>({.*?})</script>', r.text)
     
     token = ""
@@ -59,7 +59,7 @@ def build_in10y_yield():
     for start, end in chunks:
         api_url = f"https://api.investing.com/api/financialdata/historical/24014?start-date={start}&end-date={end}&time-frame=Daily"
         try:
-            resp = requests.get(api_url, headers=req_headers, cookies=r.cookies, impersonate="chrome")
+            resp = requests.get(api_url, headers=req_headers, cookies=r.cookies, impersonate="chrome", timeout=30)
             if resp.status_code == 200:
                 data = resp.json().get("data", [])
                 all_rows.extend(data)
@@ -72,7 +72,7 @@ def build_in10y_yield():
     if not all_rows:
         print("  Falling back to FRED Long-Term Government Bond Yields...")
         fred_url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIRLTLT01STM"
-        rf = requests.get(fred_url, impersonate="chrome")
+        rf = requests.get(fred_url, impersonate="chrome", timeout=30)
         df_fred = pd.read_csv(io.StringIO(rf.text))
         df_fred.columns = ["Date", "Close"]
         df_fred["Open"] = df_fred["Close"]
@@ -270,7 +270,7 @@ def build_cpi_inflation():
     """Build multi-decade monthly Consumer Price Index (CPI) and YoY inflation rates."""
     print("Fetching Consumer Price Index (CPI) history...")
     url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDCPIALLMINMEI"
-    r = requests.get(url, impersonate="chrome")
+    r = requests.get(url, impersonate="chrome", timeout=30)
     
     if r.status_code != 200:
         print(f"  Warning: FRED CPI download failed with status {r.status_code}")

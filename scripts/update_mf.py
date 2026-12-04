@@ -43,7 +43,6 @@ META_PARQUET = MF_DIR / "mf_meta.parquet"
 AMFI_URLS = [
     "https://www.amfiindia.com/spages/NAVAll.txt",
     "https://portal.amfiindia.com/spages/NAVAll.txt",
-    "http://portal.amfiindia.com/spages/NAVAll.txt",
 ]
 
 
@@ -79,12 +78,10 @@ def _try_fetch_feed(url: str, timeout: int = 30) -> Optional[List[str]]:
     except Exception as exc:
         logger.debug(f"Strategy 2 (requests) failed for {url}: {exc}")
 
-    # Strategy 3: urllib.request (fallback)
+    # Strategy 3: urllib.request (fallback with strict TLS verification)
     try:
         import ssl
         ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
         req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
             raw = r.read().decode("utf-8", errors="ignore")

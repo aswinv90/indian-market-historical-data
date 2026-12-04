@@ -38,7 +38,7 @@ def update_in10y_yield():
 
     page_url = "https://www.investing.com/rates-bonds/india-10-year-bond-yield-historical-data"
     try:
-        r = requests.get(page_url, impersonate="chrome")
+        r = requests.get(page_url, impersonate="chrome", timeout=30)
         m = re.search(r'<script id="__NEXT_DATA__".*?>({.*?})</script>', r.text)
         token = ""
         if m:
@@ -56,7 +56,7 @@ def update_in10y_yield():
         end_dt = datetime.now().strftime("%Y-%m-%d")
         api_url = f"https://api.investing.com/api/financialdata/historical/24014?start-date={start_dt}&end-date={end_dt}&time-frame=Daily"
         
-        r2 = requests.get(api_url, headers=req_headers, cookies=r.cookies, impersonate="chrome")
+        r2 = requests.get(api_url, headers=req_headers, cookies=r.cookies, impersonate="chrome", timeout=30)
         if r2.status_code == 200:
             data = r2.json().get("data", [])
             if data:

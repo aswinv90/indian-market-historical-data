@@ -115,14 +115,26 @@ def fetch_wikipedia_sgb_master():
 
 def fetch_analysis_metadata():
     """Fetch exchange trading quotes and symbol mappings from SGB Analysis archive."""
-    url = "https://raw.githubusercontent.com/tanmayjain-au/sgb_analysis/master/SGB_Analysis.xlsx"
+    # Pinned to immutable commit SHA to prevent supply-chain tampering
+    url = "https://raw.githubusercontent.com/tanmayjain-au/sgb_analysis/113702c5667c985618294d4eae1e61e45ebfe76d/SGB_Analysis.xlsx"
+    max_download_bytes = 10 * 1024 * 1024  # 10 MB cap
+    max_xml_bytes = 20 * 1024 * 1024       # 20 MB uncompressed XML cap
     print("Fetching secondary market quotes and symbol mappings...")
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=20) as resp:
-        zf = zipfile.ZipFile(io.BytesIO(resp.read()))
+        raw_bytes = resp.read(max_download_bytes + 1)
+        if len(raw_bytes) > max_download_bytes:
+            raise ValueError("SGB Analysis workbook exceeded maximum allowed size (10 MB).")
+        zf = zipfile.ZipFile(io.BytesIO(raw_bytes))
+
+    def _safe_read_xml(member_name: str) -> bytes:
+        info = zf.getinfo(member_name)
+        if info.file_size > max_xml_bytes:
+            raise ValueError(f"Workbook member {member_name} exceeded max uncompressed size.")
+        return zf.read(member_name)
 
     ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
-    ss_root = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+    ss_root = ET.fromstring(_safe_read_xml("xl/sharedStrings.xml"))
     shared_strings = []
     for si in ss_root.findall("m:si", ns):
         t = si.find("m:t", ns)
@@ -134,7 +146,7 @@ def fetch_analysis_metadata():
     # Parse BSE sheet (sheet2.xml) for Scrip Code & LTP
     bse_map = {}
     if "xl/worksheets/sheet2.xml" in zf.namelist():
-        root_bse = ET.fromstring(zf.read("xl/worksheets/sheet2.xml"))
+        root_bse = ET.fromstring(_safe_read_xml("xl/worksheets/sheet2.xml"))
         for r in root_bse.findall(".//m:row", ns):
             c_dict = {}
             for c in r.findall("m:c", ns):
@@ -158,7 +170,7 @@ def fetch_analysis_metadata():
                 }
 
     # Parse Dashboard sheet (sheet1.xml)
-    root_dash = ET.fromstring(zf.read("xl/worksheets/sheet1.xml"))
+    root_dash = ET.fromstring(_safe_read_xml("xl/worksheets/sheet1.xml"))
     dash_dict = {}
     for r in root_dash.findall(".//m:row", ns):
         row_num = int(r.attrib.get("r"))
