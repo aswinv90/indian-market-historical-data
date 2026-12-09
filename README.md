@@ -6,6 +6,7 @@ A free, open dataset of **complete daily historical stock price data** (NSE & BS
 [![Daily Stocks](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_stocks_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_stocks_update.yml)
 [![Daily Flows](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_flows_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_flows_update.yml)
 [![Daily Mutual Funds](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_mf_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_mf_update.yml)
+[![Daily SIF](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sif_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sif_update.yml)
 [![Daily Macro](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_macro_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_macro_update.yml)
 
 ---
@@ -69,6 +70,11 @@ A free, open dataset of **complete daily historical stock price data** (NSE & BS
 | Category | Schemes Tracked | Format | Date Range | Total Daily Records |
 |----------|-----------------|--------|------------|---------------------|
 | **All Indian Mutual Funds** | **37,896 schemes** | `data/MF/nav_part_0..9.parquet` | Inception → Present | **35,358,852 records** |
+
+### Specialized Investment Funds (SIF NAV from Inception)
+| Category | Schemes Tracked | Format | Date Range | Total Daily Records |
+|----------|-----------------|--------|------------|---------------------|
+| **All Indian SIFs (Long-Short Equity, Hybrid & Debt Strategies)** | **149 schemes** | `data/SIF/sif_nav.parquet` & `sif_nav.csv`<br>`data/SIF/sif_meta.parquet` & `sif_meta.csv` | Oct 2025 → Present | **20,965 records** |
 
 ### Unlisted & Pre-IPO Equities
 | Universe | Companies Tracked | Format | Date Range | Valuation Milestones & Quotes |
