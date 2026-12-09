@@ -1,6 +1,6 @@
-# 📈 Indian Historical Stock Prices, Indices, Corporate Actions, Institutional Flows, Sovereign Gold Bonds, Macroeconomic Indicators, Commodities, Mutual Funds & Unlisted Shares
+# 📈 Indian Historical Stock Prices, Indices, Corporate Actions, Institutional Flows, Sovereign Gold Bonds, Macroeconomic Indicators, Commodities, Mutual Funds, Specialized Investment Funds (SIF) & Unlisted Shares
 
-A free, open dataset of **complete daily historical stock price data** (NSE & BSE), **major benchmark and sectoral indices** (NIFTY 50, SENSEX, etc.), **comprehensive corporate actions master catalog** (Bonus, Splits, Dividends, Rights, Demergers 1990 → Present), **institutional capital flows & derivatives positioning** (FII/DII daily cash flows & FII Long Ratio %), **complete master catalog of Sovereign Gold Bonds (SGB 2015 → 2024)** with all 67 tranches, cash flow schedules, and secondary market prices, **macroeconomic & fixed income indicators** (India 10-Year Benchmark G-Sec Yield, Foreign Exchange Rates, RBI Policy Rates & CPI Inflation), **50+ years of historical Gold & Silver bullion rates**, **complete daily NAV history of all Indian Mutual Funds from inception**, and **historical valuations of major Indian Unlisted / Pre-IPO shares (2019 → Present)** — updated automatically every market working day.
+A free, open dataset of **complete daily historical stock price data** (NSE & BSE), **major benchmark and sectoral indices** (NIFTY 50, SENSEX, etc.), **comprehensive corporate actions master catalog** (Bonus, Splits, Dividends, Rights, Demergers 1990 → Present), **institutional capital flows & derivatives positioning** (FII/DII daily cash flows & FII Long Ratio %), **complete master catalog of Sovereign Gold Bonds (SGB 2015 → 2024)** with all 67 tranches, cash flow schedules, and secondary market prices, **macroeconomic & fixed income indicators** (India 10-Year Benchmark G-Sec Yield, Foreign Exchange Rates, RBI Policy Rates & CPI Inflation), **50+ years of historical Gold & Silver bullion rates**, **complete daily NAV history of all Indian Mutual Funds from inception**, **daily NAV history of all Indian Specialized Investment Funds (SIFs) from inception**, and **historical valuations of major Indian Unlisted / Pre-IPO shares (2019 → Present)** — updated automatically every market working day.
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Support%20Project-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/aswinv)
 [![Daily Stocks](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_stocks_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_stocks_update.yml)
@@ -89,6 +89,7 @@ A free, open dataset of **complete daily historical stock price data** (NSE & BS
 - **Total macroeconomic datasets:** 4 unified datasets (10Y Yield, Forex, RBI Rates, CPI Inflation)
 - **Total commodities files:** 2
 - **Total mutual fund partitions:** 10 + 1 master index
+- **Total SIF datasets:** 1 unified NAV file + 1 master metadata file (Parquet + CSV)
 - **Total unlisted shares datasets:** 1 unified master file
 - **Total dataset size:** ~1.05 GB
 
@@ -212,6 +213,14 @@ Each stock Parquet file contains daily records with the following columns:
 * **Daily NAV Partitions (`data/MF/nav_part_0.parquet` ... `nav_part_9.parquet`):**
   * `date`: Trading date
   * `schemeCode`: Unique numerical scheme code
+  * `nav`: Daily Net Asset Value (₹)
+
+### Specialized Investment Funds (`data/SIF/`)
+* **Master Scheme Metadata (`data/SIF/sif_meta.parquet` & `sif_meta.csv`):**
+  * `scheme_code` (e.g., `SIF-120`), `isin_growth`, `isin_div_reinvestment`, `scheme_name`, `plan`, `option`, `fund_house`, `scheme_type`, `scheme_category`, `first_nav_date`, `last_nav_date`, `record_count`, `status`.
+* **Daily NAV History (`data/SIF/sif_nav.parquet` & `sif_nav.csv`):**
+  * `scheme_code`: Official AMFI SIF identifier
+  * `date`: Trading date (`YYYY-MM-DD`)
   * `nav`: Daily Net Asset Value (₹)
 
 ### Unlisted & Pre-IPO Equities (`data/UNLISTED/unlisted_shares.parquet`)
