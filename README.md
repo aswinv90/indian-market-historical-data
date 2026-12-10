@@ -287,6 +287,11 @@ data/
 │   ├── mf_meta.parquet       # Master scheme catalog of all 37,896 mutual fund schemes
 │   ├── nav_part_0.parquet    # Historical NAV from inception partitioned by schemeCode % 10
 │   └── ... (nav_part_0 .. nav_part_9.parquet)
+├── SIF/
+│   ├── sif_meta.parquet      # Master catalog of all 149 Specialized Investment Funds (SIF)
+│   ├── sif_meta.csv          # Tabular SIF metadata CSV
+│   ├── sif_nav.parquet       # Daily NAV history from inception (Oct 2025 - Present)
+│   └── sif_nav.csv           # Tabular SIF NAV history CSV
 └── UNLISTED/
     ├── unlisted_shares.parquet # Historical valuations & quotes (2019 - Present) for top 22 unlisted firms
     └── unlisted_shares.csv     # Plain CSV version for easy spreadsheet / Excel inspection
@@ -305,6 +310,9 @@ scripts/
 ├── update_macro.py                 # Daily incremental updater for macro indicators (Yield & Forex)
 ├── update_commodities.py           # Daily commodities updater (Gold & Silver)
 ├── update_mf.py                    # Daily mutual funds NAV updater
+├── sif_parser.py                   # Parser & validator for AMFI SIF feeds
+├── fetch_all_sif.py                # Full historical backfill for Specialized Investment Funds (SIF)
+├── update_sif.py                   # Daily incremental SIF NAV updater
 ├── build_unlisted.py               # Full compiler for unlisted equity valuations (2019 - Present)
 ├── update_unlisted.py              # Maintenance and updater for unlisted equity valuations
 ├── verify_data.py                  # Data quality checker
@@ -314,6 +322,7 @@ scripts/
 ├── daily_macro_update.yml          # 06:35 PM IST — Macro indicators (India 10Y Yield, Forex, Policy Rates)
 ├── daily_sgb_update.yml            # 06:40 PM IST — Sovereign Gold Bonds (SGB) master & secondary quotes
 ├── daily_mf_update.yml             # 06:45 PM IST — Mutual Funds NAV from inception
+├── daily_sif_update.yml            # 06:55 PM IST — Specialized Investment Funds (SIF) NAV from inception
 ├── daily_commodities_update.yml    # 07:15 PM IST — Gold & Silver bullion spot rates (30m buffer after MF)
 ├── daily_unlisted_update.yml       # 07:21 PM IST — Top 22 unlisted / pre-IPO equities
 ├── daily_indices_update.yml        # 07:27 PM IST — Benchmark & Sectoral indices
@@ -420,6 +429,11 @@ df_nav = pd.read_parquet(part_file)
 fund_history = df_nav[df_nav["schemeCode"] == scheme_code].set_index("date")
 print(fund_history.tail())
 
+# Specialized Investment Funds (SIF NAV from Inception)
+sif_meta = pd.read_parquet("data/SIF/sif_meta.parquet")
+sif_nav = pd.read_parquet("data/SIF/sif_nav.parquet")
+print(sif_nav[sif_nav["scheme_code"] == "SIF-120"].tail())
+
 # Unlisted & Pre-IPO Equities (Valuation Milestones & Dealer Quotes)
 unlisted = pd.read_parquet("data/UNLISTED/unlisted_shares.parquet")
 print(unlisted[unlisted["symbol"] == "NSE"][["date", "price", "event"]])
@@ -466,13 +480,14 @@ print(f"Loaded {len(dfs)} stocks")
 
 ## 🔄 Update Schedule
 
-Data is automatically updated strictly on **Indian Market Working Days** (NSE & BSE trading days, excluding weekends and official stock exchange trading holidays) via **9 dedicated, isolated workflows**:
+Data is automatically updated strictly on **Indian Market Working Days** (NSE & BSE trading days, excluding weekends and official stock exchange trading holidays) via **10 dedicated, isolated workflows**:
 
 | Workflow & Live Status | Asset Class | Execution Time | Average Duration | Isolation & Resilience |
 |------------------------|-------------|----------------|------------------|------------------------|
 | [![Macro](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_macro_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_macro_update.yml)<br>`daily_macro_update.yml` | **Macro Indicators (10Y Yield & Forex)** | **6:35 PM IST** (13:05 UTC) | ~10 seconds | Sovereign 10Y G-Sec yield & FX rates; 100% independent |
 | [![SGB](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sgb_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sgb_update.yml)<br>`daily_sgb_update.yml` | **Sovereign Gold Bonds (SGB)** | **6:40 PM IST** (13:10 UTC) | ~10 seconds | Catalog status & secondary quotes; 100% independent |
 | [![MF](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_mf_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_mf_update.yml)<br>`daily_mf_update.yml` | **Mutual Funds (Daily NAV)** | **6:45 PM IST** (13:15 UTC) | ~1–5 minutes | AMFI direct fetch; 30-min isolated processing window |
+| [![SIF](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sif_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sif_update.yml)<br>`daily_sif_update.yml` | **Specialized Investment Funds (SIF)** | **6:55 PM IST** (13:25 UTC) | ~10 seconds | AMFI direct fetch & auto-backfill for new launches; 100% independent |
 | [![Commodities](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_commodities_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_commodities_update.yml)<br>`daily_commodities_update.yml` | **Commodities (Gold & Silver)** | **7:15 PM IST** (13:45 UTC) | ~10 seconds | Bullion spot rates; 100% independent |
 | [![Unlisted](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_unlisted_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_unlisted_update.yml)<br>`daily_unlisted_update.yml` | **Unlisted & Pre-IPO Equities** | **7:21 PM IST** (13:51 UTC) | ~5 seconds | Indicative milestones; 100% independent |
 | [![Indices](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_indices_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_indices_update.yml)<br>`daily_indices_update.yml` | **Benchmark & Sectoral Indices** | **7:27 PM IST** (13:57 UTC) | ~5 seconds | Key indices & India VIX; 100% independent |
