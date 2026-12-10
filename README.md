@@ -11,13 +11,13 @@ A free, open dataset of **complete daily historical stock price data** (NSE & BS
 
 ---
 
-## 📦 Coverage
+## 📦 Coverage *(as of Dec 10, 2026)*
 
 ### Equities (Listed)
 | Exchange | Stocks | Ticker Format | Date Range |
 |----------|--------|---------------|------------|
-| NSE | ~2,577 | `SYMBOL_NS.parquet` (e.g. `RELIANCE_NS.parquet`) | 1991 → Present |
-| BSE | ~4,399 | `SYMBOL_BO.parquet` (e.g. `TATAMOTORS_BO.parquet`) | 1991 → Present |
+| NSE | 2,577 | `SYMBOL_NS.parquet` (e.g. `RELIANCE_NS.parquet`) | 1991 → Present |
+| BSE | 4,401 | `SYMBOL_BO.parquet` (e.g. `TATAMOTORS_BO.parquet`) | 1991 → Present |
 
 ### Benchmark & Sectoral Indices
 | Index | Symbol | Category | Format | Date Range | Total Daily Records |
@@ -36,13 +36,13 @@ A free, open dataset of **complete daily historical stock price data** (NSE & BS
 ### Corporate Actions (Master Catalog)
 | Category | Events Tracked | Format | Date Range | Total Catalog Records |
 |----------|----------------|--------|------------|-----------------------|
-| **All Listed Equities** | **Bonus Issues, Stock Splits, Dividends, Rights, Buybacks, Demergers** | `data/CORPORATE_ACTIONS/corporate_actions.parquet`<br>`data/CORPORATE_ACTIONS/corporate_actions.csv` | 1990 → Present & Upcoming Announced | **43,748 events** |
+| **All Listed Equities** | **Bonus Issues, Stock Splits, Dividends, Rights, Buybacks, Demergers** | `data/CORPORATE_ACTIONS/corporate_actions.parquet`<br>`data/CORPORATE_ACTIONS/corporate_actions.csv` | 1990 → Present & Upcoming Announced | **43,986 events** |
 
 ### Institutional Capital Flows (FII / DII)
 | Segment | Tracked Metrics & Sentiment | Format | Date Range | Total Records |
 |---------|-----------------------------|--------|------------|---------------|
-| **Cash Market Flows** | Gross Buy, Sell, and Net Investment in ₹ Crores for FII & DII | `data/FLOWS/fii_dii_cash.parquet`<br>`data/FLOWS/fii_dii_cash.csv` | Daily (2026 → Present) | **159 daily records** |
-| **Derivatives Positioning & Sentiment** | Participant Open Interest (Client, DII, FII, Pro) & **FII Long Ratio %** | `data/FLOWS/fii_derivatives.parquet`<br>`data/FLOWS/fii_derivatives.csv` | Daily (2024 → Present) | **673 daily records** |
+| **Cash Market Flows** | Gross Buy, Sell, and Net Investment in ₹ Crores for FII & DII | `data/FLOWS/fii_dii_cash.parquet`<br>`data/FLOWS/fii_dii_cash.csv` | Daily (2026 → Present) | **208 daily records** |
+| **Derivatives Positioning & Sentiment** | Participant Open Interest (Client, DII, FII, Pro) & **FII Long Ratio %** | `data/FLOWS/fii_derivatives.parquet`<br>`data/FLOWS/fii_derivatives.csv` | Daily (2024 → Present) | **723 daily records** |
 | **NSDL Monthly Macro Flows** | Foreign Portfolio Investors (FPI) Net Equity vs Debt Inflows in ₹ Crores | `data/FLOWS/fpi_monthly_history.parquet`<br>`data/FLOWS/fpi_monthly_history.csv` | 2005 → Present (21+ yrs) | **255 monthly records** |
 
 ### Sovereign Gold Bonds (SGB 2015 → 2024)
@@ -50,13 +50,13 @@ A free, open dataset of **complete daily historical stock price data** (NSE & BS
 |---------|---------------------|--------|------------|---------------|
 | **SGB Master Catalog** | **All 67 Tranches** (Series I 2015-16 → Series IV 2023-24) with Issue & Redemption prices, 146.96 tonnes subscribed (₹72,274 Cr), and realized/expected CAGR % | `data/SGB/sgb_master_catalog.parquet`<br>`data/SGB/sgb_master_catalog.csv` | 2015 → 2032 (Maturity) | **67 tranches** |
 | **Cash Flows Schedule** | Complete semi-annual coupon schedule (2.75% / 2.50%) & principal redemption payouts for every bond | `data/SGB/sgb_cash_flows.parquet`<br>`data/SGB/sgb_cash_flows.csv` | 2016 → 2032 | **1,139 cash flow events** |
-| **Secondary Market Quotes** | Live trading quotes on NSE & BSE, LTP, Spot Gold comparison, and Discount/Premium % | `data/SGB/sgb_market_prices.parquet`<br>`data/SGB/sgb_market_prices.csv` | Active Tranches | **45 active bonds** |
+| **Secondary Market Quotes** | Live trading quotes on NSE & BSE, LTP, Spot Gold comparison, and Discount/Premium % | `data/SGB/sgb_market_prices.parquet`<br>`data/SGB/sgb_market_prices.csv` | Active Tranches | **43 active bonds** |
 
 ### Macroeconomic & Fixed Income Indicators
 | Indicator | Description & Metrics | Format | Date Range | Total Records |
 |-----------|------------------------|--------|------------|---------------|
 | **India 10Y Benchmark Bond Yield (IN10Y)** | Sovereign 10-Year Government Bond daily yield (Open, High, Low, Close, Change %) | `data/MACRO/in10y_bond_yield.parquet`<br>`data/MACRO/in10y_bond_yield.csv` | 2000 → Present (26+ yrs) | **6,901 daily records** |
-| **Foreign Exchange Rates (Forex)** | Daily exchange rates against INR for **USD/INR, EUR/INR, GBP/INR, JPY/INR** | `data/MACRO/forex_rates.parquet`<br>`data/MACRO/forex_rates.csv` | 2006 → Present (20+ yrs) | **5,283 daily records** |
+| **Foreign Exchange Rates (Forex)** | Daily exchange rates against INR for **USD/INR, EUR/INR, GBP/INR, JPY/INR** | `data/MACRO/forex_rates.parquet`<br>`data/MACRO/forex_rates.csv` | 2006 → Present (20+ yrs) | **5,337 daily records** |
 | **RBI Monetary Policy Rates History** | Timeline of Repo Rate, Reverse Repo Rate, SDF, MSF, Bank Rate, CRR, and SLR decisions | `data/MACRO/rbi_policy_rates.parquet`<br>`data/MACRO/rbi_policy_rates.csv` | 2000 → Present | **91 policy events** |
 | **Consumer Price Index (CPI Inflation)** | Monthly headline retail CPI index (Base 2012=100) and computed YoY Inflation Rate % | `data/MACRO/cpi_inflation.parquet`<br>`data/MACRO/cpi_inflation.csv` | 1957 → Present (68+ yrs) | **819 monthly records** |
 
@@ -69,7 +69,7 @@ A free, open dataset of **complete daily historical stock price data** (NSE & BS
 ### Mutual Funds (NAV from Inception)
 | Category | Schemes Tracked | Format | Date Range | Total Daily Records |
 |----------|-----------------|--------|------------|---------------------|
-| **All Indian Mutual Funds** | **37,896 schemes** | `data/MF/nav_part_0..9.parquet` | Inception → Present | **35,358,852 records** |
+| **All Indian Mutual Funds** | **38,099 schemes** | `data/MF/nav_part_0..9.parquet` | Inception → Present | **35,591,523 records** |
 
 ### Specialized Investment Funds (SIF NAV from Inception)
 | Category | Schemes Tracked | Format | Date Range | Total Daily Records |
@@ -81,9 +81,10 @@ A free, open dataset of **complete daily historical stock price data** (NSE & BS
 |----------|-------------------|--------|------------|-------------------------------|
 | **Top Indian Unlisted / Pre-IPO** | **22 companies** (NSE, Reliance Retail, Tata Capital, HDB Financial, NSDL, Swiggy, boAt, CSK, Zepto, etc.) | `data/UNLISTED/unlisted_shares.parquet`<br>`data/UNLISTED/unlisted_shares.csv` | 2019 → Present | **145 milestone records** |
 
-- **Total stock files:** ~6,976
+**Snapshot Summary *(as of Dec 10, 2026)*:**
+- **Total stock files:** 6,978
 - **Total index files:** 10 + 1 master catalog
-- **Total corporate actions catalog:** 43,748 events (Parquet + CSV)
+- **Total corporate actions catalog:** 43,986 events (Parquet + CSV)
 - **Total institutional flows datasets:** 3 unified datasets (Cash, Derivatives OI, NSDL Monthly)
 - **Total sovereign gold bonds datasets:** 3 unified datasets (Master Catalog, Cash Flows, Market Prices)
 - **Total macroeconomic datasets:** 4 unified datasets (10Y Yield, Forex, RBI Rates, CPI Inflation)
@@ -91,7 +92,7 @@ A free, open dataset of **complete daily historical stock price data** (NSE & BS
 - **Total mutual fund partitions:** 10 + 1 master index
 - **Total SIF datasets:** 1 unified NAV file + 1 master metadata file (Parquet + CSV)
 - **Total unlisted shares datasets:** 1 unified master file
-- **Total dataset size:** ~1.05 GB
+- **Total dataset size:** ~1.02 GB
 
 ---
 
@@ -209,7 +210,7 @@ Each stock Parquet file contains daily records with the following columns:
 
 ### Mutual Funds (NAV from Inception)
 * **Master Scheme Directory (`data/MF/mf_meta.parquet`):**
-  * Index of all 37,896 funds: `schemeCode`, `schemeName`, `fundHouse`, `category`, `schemeType`, `isinGrowth`, `isinDiv`, `records`, `oldestDate`, `latestDate`.
+  * Index of all 38,099 funds: `schemeCode`, `schemeName`, `fundHouse`, `category`, `schemeType`, `isinGrowth`, `isinDiv`, `records`, `oldestDate`, `latestDate`.
 * **Daily NAV Partitions (`data/MF/nav_part_0.parquet` ... `nav_part_9.parquet`):**
   * `date`: Trading date
   * `schemeCode`: Unique numerical scheme code
@@ -284,7 +285,7 @@ data/
 │   ├── GOLD_INR.parquet      # 50+ yrs (1970 - present) 24K, 22K, 18K in ₹/10g & ₹/1g
 │   └── SILVER_INR.parquet    # 50+ yrs (1970 - present) 999 & 925 in ₹/kg, 10g & 1g
 ├── MF/
-│   ├── mf_meta.parquet       # Master scheme catalog of all 37,896 mutual fund schemes
+│   ├── mf_meta.parquet       # Master scheme catalog of all 38,099 mutual fund schemes
 │   ├── nav_part_0.parquet    # Historical NAV from inception partitioned by schemeCode % 10
 │   └── ... (nav_part_0 .. nav_part_9.parquet)
 ├── SIF/
@@ -482,26 +483,20 @@ print(f"Loaded {len(dfs)} stocks")
 
 Data is automatically updated strictly on **Indian Market Working Days** (NSE & BSE trading days, excluding weekends and official stock exchange trading holidays) via **10 dedicated, isolated workflows**:
 
-| Workflow & Live Status | Asset Class | Execution Time | Average Duration | Isolation & Resilience |
-|------------------------|-------------|----------------|------------------|------------------------|
-| [![Macro](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_macro_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_macro_update.yml)<br>`daily_macro_update.yml` | **Macro Indicators (10Y Yield & Forex)** | **6:35 PM IST** (13:05 UTC) | ~10 seconds | Sovereign 10Y G-Sec yield & FX rates; 100% independent |
-| [![SGB](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sgb_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sgb_update.yml)<br>`daily_sgb_update.yml` | **Sovereign Gold Bonds (SGB)** | **6:40 PM IST** (13:10 UTC) | ~10 seconds | Catalog status & secondary quotes; 100% independent |
-| [![MF](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_mf_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_mf_update.yml)<br>`daily_mf_update.yml` | **Mutual Funds (Daily NAV)** | **6:45 PM IST** (13:15 UTC) | ~1–5 minutes | AMFI direct fetch; 30-min isolated processing window |
-| [![SIF](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sif_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sif_update.yml)<br>`daily_sif_update.yml` | **Specialized Investment Funds (SIF)** | **6:55 PM IST** (13:25 UTC) | ~10 seconds | AMFI direct fetch & auto-backfill for new launches; 100% independent |
-| [![Commodities](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_commodities_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_commodities_update.yml)<br>`daily_commodities_update.yml` | **Commodities (Gold & Silver)** | **7:15 PM IST** (13:45 UTC) | ~10 seconds | Bullion spot rates; 100% independent |
-| [![Unlisted](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_unlisted_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_unlisted_update.yml)<br>`daily_unlisted_update.yml` | **Unlisted & Pre-IPO Equities** | **7:21 PM IST** (13:51 UTC) | ~5 seconds | Indicative milestones; 100% independent |
-| [![Indices](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_indices_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_indices_update.yml)<br>`daily_indices_update.yml` | **Benchmark & Sectoral Indices** | **7:27 PM IST** (13:57 UTC) | ~5 seconds | Key indices & India VIX; 100% independent |
-| [![Corporate Actions](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_corporate_actions_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_corporate_actions_update.yml)<br>`daily_corporate_actions_update.yml` | **Corporate Actions Master** | **7:33 PM IST** (14:03 UTC) | ~5 seconds | Bonus, Splits, Dividends; 100% independent |
-| [![Flows](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_flows_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_flows_update.yml)<br>`daily_flows_update.yml` | **Institutional Capital Flows** | **7:39 PM IST** (14:09 UTC) | ~10 seconds | FII/DII cash & F&O sentiment; 100% independent |
-| [![Stocks](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_stocks_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_stocks_update.yml)<br>`daily_stocks_update.yml` | **Equities (NSE & BSE)** | **7:50 PM IST** (14:20 UTC) | ~30–50 minutes | Built-in circuit breaker & cooldown; 90m cap |
+| Workflow & Live Status | Asset Class | Scheduled Time (Approx.) | Average Duration | Isolation & Resilience |
+|------------------------|-------------|--------------------------|------------------|------------------------|
+| [![Macro](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_macro_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_macro_update.yml)<br>`daily_macro_update.yml` | **Macro Indicators (10Y Yield & Forex)** | **~6:35 PM IST** (13:05 UTC) | ~10 seconds | Sovereign 10Y G-Sec yield & FX rates; 100% independent |
+| [![SGB](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sgb_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sgb_update.yml)<br>`daily_sgb_update.yml` | **Sovereign Gold Bonds (SGB)** | **~6:40 PM IST** (13:10 UTC) | ~10 seconds | Catalog status & secondary quotes; 100% independent |
+| [![MF](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_mf_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_mf_update.yml)<br>`daily_mf_update.yml` | **Mutual Funds (Daily NAV)** | **~6:45 PM IST** (13:15 UTC) | ~1–5 minutes | AMFI direct fetch; 30-min isolated processing window |
+| [![SIF](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sif_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_sif_update.yml)<br>`daily_sif_update.yml` | **Specialized Investment Funds (SIF)** | **~6:55 PM IST** (13:25 UTC) | ~10 seconds | AMFI direct fetch & auto-backfill for new launches; 100% independent |
+| [![Commodities](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_commodities_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_commodities_update.yml)<br>`daily_commodities_update.yml` | **Commodities (Gold & Silver)** | **~7:15 PM IST** (13:45 UTC) | ~10 seconds | Bullion spot rates; 100% independent |
+| [![Unlisted](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_unlisted_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_unlisted_update.yml)<br>`daily_unlisted_update.yml` | **Unlisted & Pre-IPO Equities** | **~7:21 PM IST** (13:51 UTC) | ~5 seconds | Indicative milestones; 100% independent |
+| [![Indices](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_indices_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_indices_update.yml)<br>`daily_indices_update.yml` | **Benchmark & Sectoral Indices** | **~7:27 PM IST** (13:57 UTC) | ~5 seconds | Key indices & India VIX; 100% independent |
+| [![Corporate Actions](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_corporate_actions_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_corporate_actions_update.yml)<br>`daily_corporate_actions_update.yml` | **Corporate Actions Master** | **~7:33 PM IST** (14:03 UTC) | ~5 seconds | Bonus, Splits, Dividends; 100% independent |
+| [![Flows](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_flows_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_flows_update.yml)<br>`daily_flows_update.yml` | **Institutional Capital Flows** | **~7:39 PM IST** (14:09 UTC) | ~10 seconds | FII/DII cash & F&O sentiment; 100% independent |
+| [![Stocks](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_stocks_update.yml/badge.svg)](https://github.com/aswinv90/indian-market-historical-data/actions/workflows/daily_stocks_update.yml)<br>`daily_stocks_update.yml` | **Equities (NSE & BSE)** | **~7:50 PM IST** (14:20 UTC) | ~30–50 minutes | Built-in circuit breaker & cooldown; 90m cap |
 
-> **Zero Blast Radius:** Because each asset class runs in its own dedicated workflow, a delay or rate limit in stock fetching has zero impact on Mutual Funds, Commodities, Indices, Corporate Actions, Institutional Flows, Sovereign Gold Bonds, or Macroeconomic indicators. Everything is committed and available immediately every evening.
->
-> **Evening Readiness:** Running between 6:35 PM and 7:50 PM IST ensures that all market closes, settlements, and institutional reports are committed early in the evening, well before nightfall.
->
-> **Trading Holiday Gate:** The automated pipeline evaluates exchange holiday calendars. If a day is a declared market holiday (e.g. Republic Day, Holi, etc.), the run safely exits without producing empty commits.
->
-> You can also trigger an immediate update for any asset class manually anytime from the **Actions** tab on GitHub.
+> **Schedule Disclaimer:** Updates run automatically on Indian market working days (excluding weekends and official exchange holidays). The times listed above reflect the scheduled GitHub Actions triggers; due to GitHub Actions queue delays during peak UTC windows, actual execution and data availability can vary and may complete late night or early morning IST.
 
 ---
 
