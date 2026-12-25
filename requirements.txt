@@ -1,7 +1,7 @@
 pandas==3.1.2
 pyarrow==26.0.1
 requests==2.34.2
-tqdm==4.70.1
+tqdm==4.70.2
 yfinance==1.8.0
 curl_cffi==0.17.0
 beautifulsoup4==4.15.0
